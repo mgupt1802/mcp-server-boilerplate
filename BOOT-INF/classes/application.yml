@@ -1,0 +1,180 @@
+server:
+  port: 8080
+  shutdown: graceful
+
+spring:
+  cloud:
+    config:
+      enabled: false
+      import-check:
+        enabled: false
+  application:
+    name: mcp-server
+  main:
+    banner-mode: console
+  profiles:
+    active: development
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+    deserialization:
+      fail-on-unknown-properties: false
+  threads:
+    virtual:
+      enabled: true
+  datasource:
+    url: jdbc:postgresql://postgres:5432/mcp_server
+    username: mcp_user
+    password: dev_password
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+  kafka:
+    bootstrap-servers: kafka:9092
+  ai:
+    openai:
+      enabled: false
+
+management:
+  server:
+    port: 9090
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus,loggers
+      base-path: /actuator
+  endpoint:
+    health:
+      show-details: always
+      probes:
+        enabled: true
+    prometheus:
+      enabled: true
+  health:
+    livenessstate:
+      enabled: true
+    readinessstate:
+      enabled: true
+  metrics:
+    export:
+      prometheus:
+        enabled: true
+    tags:
+      application: ${spring.application.name:mcp-server}
+  tracing:
+    sampling:
+      probability: 0.1
+
+mcp:
+  server:
+    name: mcp-server-boilerplate
+    version: 1.0.0
+    description: Production-ready MCP Server Boilerplate
+    port: 8080
+    protocol:
+      max-protocol-version: 10
+      min-protocol-version: 1
+      request-timeout: 30s
+      session-timeout: 300s
+      enable-streaming: true
+    tools:
+      max-tools-per-request: 50
+      tool-execution-timeout: 60s
+      enable-tool-validation: true
+      allowed-tool-namespaces:
+        - mcp
+        - custom
+    resources:
+      max-resources-per-request: 100
+      resource-read-timeout: 10s
+      enable-resource-caching: true
+      cache-ttl: 300s
+    prompts:
+      max-prompts-per-request: 20
+      prompt-render-timeout: 30s
+      enable-prompt-templating: true
+    auth:
+      enabled: false
+      allowed-origins:
+        - "*"
+      jwt-issuer: mcp-server
+      jwt-audience: mcp-clients
+      token-expiry: 3600s
+      api-keys: {}
+    rate-limit:
+      enabled: true
+      requests-per-minute: 100
+      burst-capacity: 20
+      window-size: 60s
+    observability:
+      enable-metrics: true
+      enable-tracing: true
+      enable-logging: true
+      log-level: INFO
+      metrics-export-interval: 15s
+
+observability:
+  metrics:
+    enabled: true
+    export-interval: 15s
+    prometheus-push-gateway-url: ""
+    default-tags:
+      environment: development
+  tracing:
+    enabled: true
+    service-name: mcp-server
+    zipkin-endpoint: http://zipkin:9411/api/v2/spans
+    sample-rate: 0.1
+    baggage-headers: {}
+  logging:
+    structured-logging: true
+    log-format: json
+    log-level: INFO
+    include-trace-id: true
+    include-span-id: true
+    mdc-keys: {}
+  health:
+    enabled: true
+    probe-interval-seconds: 30
+    timeout-seconds: 10
+    custom-checks: {}
+
+logging:
+  level:
+    com.example.mcp: DEBUG
+    org.springframework.web.socket: DEBUG
+    reactor.netty: INFO
+  pattern:
+    console: "%clr(%d{yyyy-MM-dd HH:mm:ss.SSS}){faint} %clr(${LOG_LEVEL_PATTERN:-%5p}) %clr(${PID:- }){magenta} %clr(---){faint} %clr([%15.15t]){faint} %clr(%-40.40logger{39}){cyan} %clr(:){faint} %m%n${LOG_EXCEPTION_CONVERSION_WORD:-%wEx}"
+    file: "%d{yyyy-MM-dd HH:mm:ss.SSS} ${LOG_LEVEL_PATTERN:-%5p} ${PID:-} --- [%t] %-40.40logger{39} : %m%n${LOG_EXCEPTION_CONVERSION_WORD:-%wEx}"
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      default:
+        registerHealthIndicator: true
+        slidingWindowSize: 10
+        minimumNumberOfCalls: 5
+        permittedNumberOfCallsInHalfOpenState: 3
+        automaticTransitionFromOpenToHalfOpenEnabled: true
+        failureRateThreshold: 50
+        waitDurationInOpenState: 30s
+  retry:
+    instances:
+      default:
+        maxAttempts: 3
+        waitDuration: 500ms
+        enableExponentialBackoff: true
+        exponentialBackoffMultiplier: 2
+  timelimiter:
+    instances:
+      default:
+        timeoutDuration: 30s
+        cancelRunningFuture: true

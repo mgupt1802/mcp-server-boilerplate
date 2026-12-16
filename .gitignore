@@ -1,0 +1,52 @@
+# Build
+build/
+.gradle/
+*.jar
+*.war
+*.ear
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.classpath
+.project
+.settings/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Docker
+docker-compose.override.yml
+
+# Test reports
+build/reports/tests/
+
+# Coverage
+build/reports/jacoco/
+
+# Dependency check
+build/reports/dependency-check/
+
+# SonarQube
+.sonarqube/
+
+# Temporary
+tmp/
+temp/
+*.tmp
+
+# Kubernetes
+kubernetes/overlays/*/secrets.yaml

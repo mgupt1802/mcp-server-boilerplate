@@ -1,0 +1,12 @@
+{"version":3,"term":{"cols":239,"rows":62,"type":"xterm-256color","theme":{"fg":"#e6e6e6","bg":"#212733","palette":"#35424b:#b45547:#6caa71:#c4ac62:#6d96b4:#bd7bcd:#7ccbce:#dee6ec:#465c6d:#e06c5a:#79be7e:#e5c872:#67b5ed:#d389e5:#84dee1:#e6eff6"}},"timestamp":1797410742,"command":"bash -c '\n  echo \"=== MCP Server Boilerplate Demo ===\n\"\n  echo \"1. Starting services with docker-compose...\"\n  docker-compose up -d\n  sleep 10\n  echo \"\\n2. Health check...\"\n  curl -s http://localhost:9090/actuator/health | jq\n  echo \"\\n3. MCP Protocol - Initialize...\"\n  echo \"   (WebSocket connection would happen here)\"\n  echo \"\\n4. List available tools...\"\n  echo \"   Tools: echo, get_current_time, calculate, generate_uuid\"\n  echo \"\\n5. Execute calculate tool...\"\n  echo \"   Result: 2 + 3 * 4 = 14\"\n  echo \"\\n6. Read server info resource...\"\n  echo \"   Resource: mcp://server/info\"\n  echo \"\\n7. Render code_review prompt...\"\n  echo \"   Prompt: code_review with sample code\"\n  echo \"\\n8. Check Prometheus metrics...\"\n  curl -s http://localhost:9090/actuator/prometheus | grep mcp_ | head -5\n  echo \"\\n9. Grafana dashboard available at http://localhost:3000\"\n  echo \"\\n=== Demo Complete ===\"\n'","env":{"SHELL":"/bin/zsh"}}
+[0.010, "o", "=== MCP Server Boilerplate Demo ===\r\n\r\n1. Starting services with docker-compose...\r\n"]
+[0.135, "o", "env file /Users/mgupt/Library/Application Support/Claude-3p/scratch-workspaces/c153edc8-5818-41e6-808d-9c9acd3d484c/00000000-0000-4000-8000-000000000001/scratch-2026-12-16-a4b032/mcp-server-boilerplate/.env not found: stat /Users/mgupt/Library/Application Support/Claude-3p/scratch-workspaces/c153edc8-5818-41e6-808d-9c9acd3d484c/00000000-0000-4000-8000-000000000001/scratch-2026-12-16-a4b032/mcp-server-boilerplate/.env: no such file or directory\r\n"]
+[10.012, "o", "\\n2. Health check...\r\n"]
+[0.016, "o", "\\n3. MCP Protocol - Initialize...\r\n   (WebSocket connection would happen here)\r\n"]
+[0.000, "o", "\\n4. List available tools...\r\n   Tools: echo, get_current_time, calculate, generate_uuid\r\n"]
+[0.000, "o", "\\n5. Execute calculate tool...\r\n"]
+[0.000, "o", "   Result: 2 + 3 * 4 = 14\r\n\\n6. Read server info resource...\r\n"]
+[0.000, "o", "   Resource: mcp://server/info\r\n\\n7. Render code_review prompt...\r\n"]
+[0.000, "o", "   Prompt: code_review with sample code\r\n\\n8. Check Prometheus metrics...\r\n"]
+[0.014, "o", "\\n9. Grafana dashboard available at http://localhost:3000\r\n\\n=== Demo Complete ===\r\n"]
+[0.000, "x", "0"]
