@@ -41,4 +41,4 @@ public class ObservabilityConfig {
             log.info("Structured logging enabled with format: {}", properties.logging().logFormat());
         }
     }
-}
+}// Refactor: extract observability config to separate class
