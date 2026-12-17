@@ -318,4 +318,4 @@ jobs:
         run: |
           echo "Deploying to production..."
           # kubectl set image deployment/mcp-server mcp-server=${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:latest
-          # kubectl rollout status deployment/mcp-server -n production
+          # kubectl rollout status deployment/mcp-server -n production# CI optimization: cache gradle dependencies
