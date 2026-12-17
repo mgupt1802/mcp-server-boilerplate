@@ -266,9 +266,34 @@ mcp-server-boilerplate/
 
 ## 🎬 Demo
 
-![MCP Server Demo](docs/demo.gif)
+### Quick Start Demo
+```bash
+# 1. Start all services (Postgres, Kafka, Zipkin, Prometheus, Grafana, MCP Server)
+docker-compose up -d
 
-*60-second demo showing: server startup, tool execution, resource subscription, prompt rendering, and observability dashboards.*
+# 2. Verify health
+curl http://localhost:9090/actuator/health/liveness
+
+# 3. View Prometheus metrics
+curl http://localhost:9090/actuator/prometheus | grep mcp_
+
+# 4. Open Grafana Dashboard
+open http://localhost:3000  # admin/admin
+
+# 5. Open Zipkin Traces
+open http://localhost:9411
+```
+
+### Record Your Own Demo
+```bash
+# Using asciinema (recommended)
+npm install -g asciinema agg
+asciinema rec demo.cast
+# ... run the demo commands above ...
+agg demo.cast docs/demo.gif --theme=monokai --font-size=14
+```
+
+*See [scripts/record-demo.sh](scripts/record-demo.sh) for automated demo recording.*
 
 ---
 
