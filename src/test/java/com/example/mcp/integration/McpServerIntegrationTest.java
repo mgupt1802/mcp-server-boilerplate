@@ -175,4 +175,4 @@ class McpServerIntegrationTest {
         assertThat(response.path("error")).isNotNull();
         assertThat(response.path("error").path("code").asInt()).isEqualTo(-32601);
     }
-}
+}// Test: add integration test for MCP protocol handler
