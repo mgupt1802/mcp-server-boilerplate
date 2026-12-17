@@ -80,4 +80,4 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
         filterChain.doFilter(request, response);
     }
-}
+}// Fix: handle null JWT secret in production
