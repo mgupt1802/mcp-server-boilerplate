@@ -300,4 +300,9 @@ MIT License — see [LICENSE](LICENSE) for details.
 
 ## ⭐ Star This Repo
 
-If this boilerplate saves you time, please star it — helps others discover it!
+If this boilerplate saves you time, please star it — helps others discover it!## Deployment
+
+```bash
+docker-compose up -d
+kubectl apply -k kubernetes/overlays/production/
+```
